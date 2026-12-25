@@ -545,3 +545,11 @@ Released under the [MIT License](LICENSE). Copyright © 2026 qiqi0126.
 ### Disclaimer
 
 This toolkit modifies the DeepSeek Harness profile `package.json`, runs `pnpm install` and rewrites the local dependency tree; despite snapshots and rollback, it can still be affected by network, registry state, lockfile or disk space. Users should back up important configuration and confirm the target profile and version are correct. The authors accept no liability for loss caused by a wrong version choice, failed installation, dependency-tree changes, data loss or DSH failing to start.
+
+---
+
+## 更多项目 · More Projects
+
+**qiqi0126** 持续发布 DeepSeek Harness 插件、Windows 桌面自动化、Agent 技能与独立游戏。浏览全部项目与中英双语介绍：[github.com/qiqi0126](https://github.com/qiqi0126)
+
+**qiqi0126** keeps shipping DeepSeek Harness plugins, Windows desktop automation, agent skills and indie games. Browse every project with bilingual docs at [github.com/qiqi0126](https://github.com/qiqi0126).
