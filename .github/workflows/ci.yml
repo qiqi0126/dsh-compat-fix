@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: JavaScript syntax
+        run: |
+          node --check patch-apply.js
+          node --check verify.js
+      - name: PowerShell AST parse
+        shell: pwsh
+        run: |
+          foreach ($f in @('apply.ps1', 'rollback.ps1')) {
+            $tokens = $null; $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host $_.Message }; exit 1 }
+          }
+          Write-Host 'apply.ps1 and rollback.ps1 parsed with 0 errors'
+      - name: Self-test
+        run: node --test tests/selftest.mjs

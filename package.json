@@ -1,0 +1,30 @@
+{
+  "name": "dsh-compat-fix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Apply / rollback toolkit for a DeepSeek Harness desktop profile peer-dependency mismatch: snapshot, idempotent package.json patch, pnpm install, verification and full rollback.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/selftest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "compatibility",
+    "pnpm",
+    "rollback",
+    "toolkit"
+  ],
+  "author": "qiqi0126",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiqi0126/dsh-compat-fix.git"
+  },
+  "homepage": "https://github.com/qiqi0126/dsh-compat-fix#readme",
+  "bugs": {
+    "url": "https://github.com/qiqi0126/dsh-compat-fix/issues"
+  }
+}
